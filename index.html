@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pablo & Abdo | المنيو الإلكتروني</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-content">
+      <div class="brand">
+        <h1 id="restaurant-name">Pablo & Abdo</h1>
+        <p id="restaurant-tagline">أشهى المأكولات والمشروبات الطازجة</p>
+      </div>
+      <div class="quick-actions">
+        <button class="action-btn waiter-btn" id="call-waiter-btn">🔔 طلب ويتر</button>
+        <button class="action-btn bill-btn" id="request-bill-btn">🧾 طلب الحساب</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Table Number Bar -->
+    <div class="table-bar">
+      <label for="table-number">رقم الترابيزة (اختياري للطلبات الداخلية):</label>
+      <input type="text" id="table-number" placeholder="مثال: 5" />
+    </div>
+
+    <!-- Categories Filter -->
+    <nav class="categories" id="categories-container">
+      <button class="cat-btn active" data-cat="all">الكل</button>
+    </nav>
+
+    <!-- Menu Items Grid -->
+    <section class="menu-grid" id="menu-container">
+      <div class="loading">جاري تحميل المنيو...</div>
+    </section>
+  </main>
+
+  <!-- Floating Cart Button -->
+  <button class="floating-cart" id="open-cart-btn">
+    <span>🛒 سلة الطلبات</span>
+    <span class="badge" id="cart-count">0</span>
+    <span id="cart-total-preview">0 ج.م</span>
+  </button>
+
+  <!-- Cart Modal -->
+  <div class="modal" id="cart-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>تفاصيل الطلب</h2>
+        <button class="close-btn" id="close-cart-btn">&times;</button>
+      </div>
+      <div class="modal-body" id="cart-items-list">
+        <p class="empty-msg">السلة فارغة حالياً</p>
+      </div>
+      <div class="modal-footer">
+        <div class="order-notes">
+          <input type="text" id="customer-name" placeholder="الاسم (اختياري)" />
+          <input type="text" id="order-note" placeholder="ملاحظات إضافية على الطلب..." />
+        </div>
+        <div class="total-row">
+          <span>الإجمالي:</span>
+          <strong id="modal-total">0 ج.م</strong>
+        </div>
+        <button class="whatsapp-btn" id="send-whatsapp-btn">
+          📲 إرسال الطلب عبر واتساب
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Footer Credit -->
+  <footer class="footer">
+    <p>تصميم وتطوير <strong>manar adel</strong></p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
