@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09090B">
+  <title>بابلو & عبده | المنيو الإلكتروني</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><img id="restaurantLogo" src="Logo.png" alt="بابلو وعبده" onerror="this.style.display='none'"><span>بابلو <b>&</b> عبده</span></a>
+  <div class="head-actions"><button id="langBtn" class="icon-btn">EN</button><button id="cartOpen" class="cart-btn">السلة <span id="cartCount">0</span></button></div>
+</header>
+<section class="hero">
+  <div class="hero-glow"></div><p class="eyebrow">WELCOME TO</p><h1>بابلو <span>&</span> عبده</h1>
+  <p id="heroSubtitle">اختار أكلك المفضل واستمتع بتجربة مختلفة</p>
+  <div class="hero-pills"><span>NEON MENU</span><span>FRESH • TASTY • HOT</span></div>
+</section>
+<main class="page">
+  <div class="search-wrap"><span>⌕</span><input id="searchInput" placeholder="دور على أكلك المفضل..."></div>
+  <section id="offersSection" class="offers-section"><div class="section-head"><div><small>OUR PICKS</small><h2>عروض ومميزات</h2></div></div><div id="offersGrid" class="offer-grid"></div></section>
+  <nav id="categoryNav" class="category-nav"></nav>
+  <section><div class="section-head"><div><small>MENU</small><h2 id="currentCategory">المنيو</h2></div></div><div id="productsGrid" class="products-grid"><div class="loading">جاري تحميل المنيو...</div></div></section>
+  <section class="reviews-section"><div class="section-head"><div><small>YOUR OPINION MATTERS</small><h2>آراء العملاء</h2></div><button id="reviewOpen" class="outline-btn">أضف تقييمك</button></div><div id="reviewsList" class="reviews-list"></div></section>
+</main>
+<footer class="footer">
+  <div class="footer-brand">بابلو <b>&</b> عبده</div><p id="footerAddress"></p><p id="footerHours"></p>
+  <div class="designer">تصميم وبرمجة <strong>Manar Adel</strong><a href="https://wa.me/201124349186?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85%D9%85%D9%83%D9%86%20%D8%A7%D8%B9%D8%B1%D9%81%20%D8%A7%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D9%86%D9%8A%D9%88%20%D8%A7%D9%84%D8%A7%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A" target="_blank" rel="noopener">01124349186</a></div>
+</footer>
+
+<div id="cartModal" class="modal"><div class="modal-card"><button class="close" data-close="cartModal">×</button><h2>سلة الطلبات</h2><div id="cartItems"></div><div class="cart-total">الإجمالي: <b id="cartTotal">0</b> جنيه</div>
+  <div class="form-grid"><label>الاسم<input id="customerName" placeholder="اسم حضرتك"></label><label>رقم الموبايل<input id="customerPhone" inputmode="tel" placeholder="01xxxxxxxxx"></label></div>
+  <label>طريقة الاستلام<select id="orderMode"><option value="delivery">توصيل</option><option value="pickup">استلام من المطعم</option><option value="dinein">داخل المطعم</option></select></label>
+  <div id="deliveryFields"><label>العنوان بالتفصيل<textarea id="customerAddress" placeholder="المنطقة والشارع ورقم العقار"></textarea></label><label>منطقة التوصيل<select id="deliveryZone"></select></label></div>
+  <div id="tableFields" class="hidden"><label>رقم الطاولة<select id="tableNumber"></select></label></div>
+  <label>طريقة الدفع<select id="paymentMethod"><option>كاش عند الاستلام</option><option>كاش داخل المطعم</option><option>تحويل بنكي / محفظة إلكترونية</option></select></label>
+  <label>ملاحظات الطلب<textarea id="orderNotes" placeholder="أي تفاصيل إضافية..."></textarea></label>
+  <button id="sendOrder" class="primary-btn full">إرسال الطلب عبر واتساب</button><p class="hint">في حالة التحويل، ابعت صورة التحويل في محادثة واتساب بعد فتحها.</p>
+</div></div>
+
+<div id="productModal" class="modal"><div class="modal-card"><button class="close" data-close="productModal">×</button><div id="productDetails"></div></div></div>
+<div id="reviewModal" class="modal"><div class="modal-card"><button class="close" data-close="reviewModal">×</button><h2>شاركنا رأيك</h2><label>اسمك<input id="reviewName" placeholder="الاسم"></label><label>التقييم<select id="reviewRating"><option value="5">★★★★★ ممتاز</option><option value="4">★★★★ جيد جدًا</option><option value="3">★★★ جيد</option><option value="2">★★ مقبول</option><option value="1">★ محتاجين نحسن</option></select></label><label>تعليقك<textarea id="reviewText" placeholder="اكتب رأيك..."></textarea></label><button id="submitReview" class="primary-btn full">إرسال التقييم</button><p class="hint">التقييم هيظهر بعد مراجعته.</p></div></div>
+<div id="toast" class="toast"></div>
+<script type="module" src="menu.js"></script>
+</body></html>
