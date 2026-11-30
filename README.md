@@ -10,7 +10,7 @@
 - `firestore.rules` و`storage.rules`: قواعد الحماية.
 
 ## الصور
-أسماء الصور مكتوبة مباشرة في `menu-data.js` مثل `Chicken-Caesar-Salad.png`. ارفع ملفات الصور نفسها بجوار ملفات الموقع في جذر المستودع، بنفس الاسم والحروف، وليس داخل مجلد فرعي. الصور الجديدة التي يرفعها المطعم من الداشبورد تُرفع إلى Firebase Storage ويُحفظ رابطها في Firestore. ارفع `Logo.png` بجوار `index.html`.
+أسماء الصور مكتوبة مباشرة في `menu-data.js` مثل `Chicken-Caesar-Salad.jpg`. ارفع ملفات الصور نفسها بجوار ملفات الموقع في جذر المستودع، بنفس الاسم والحروف، وليس داخل مجلد فرعي. الصور الجديدة التي يرفعها المطعم من الداشبورد تُرفع إلى Firebase Storage ويُحفظ رابطها في Firestore. ارفع `Logo.jpg` بجوار `index.html`.
 
 ## إعداد Firebase مرة واحدة
 1. افتح مشروع Firebase `pablo-and-abdo`.
@@ -41,7 +41,7 @@
   category: "السلطات",
   description: "دجاج مشوي، خس، خبز محمص، صلصة سيزر، جبنة بارميزان",
   price: 199,
-  image: "Chicken-Caesar-Salad.png",
+  image: "Chicken-Caesar-Salad.jpg",
   imageUrl: "",
   options: [],
   available: true,
