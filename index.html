@@ -3,190 +3,221 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
-  <meta name="theme-color" content="#0B0B0F">
-  <title>بابلو &amp; عبده | المنيو الإلكتروني الرسمي</title>
+  <meta name="theme-color" content="#0B0B10">
+  <title>بابلو &amp; عبده | Pablo &amp; Abdo Menu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Floating Glass Header -->
+  <!-- Ambient Background Watermark Logo -->
+  <div class="ambient-logo-bg" aria-hidden="true">
+    <img id="bgLogoWatermark" src="Logo.jpg" alt="" onerror="this.style.display='none'">
+  </div>
+
+  <!-- Top Glass Navigation Bar -->
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#">
-        <div class="brand-logo-wrap">
-          <img id="restaurantLogo" src="Logo.jpg" alt="بابلو وعبده" onerror="this.parentElement.style.display='none'">
-        </div>
-        <div class="brand-text">
-          <span class="brand-name">بابلو <b>&amp;</b> عبده</span>
-          <span class="brand-tag">PABLO &amp; ABDO</span>
-        </div>
-      </a>
+      <button id="homeBtn" class="brand" type="button">
+        <img id="navLogo" src="Logo.jpg" alt="بابلو وعبده" onerror="this.style.display='none'">
+        <span id="navBrandName">بابلو <b>&amp;</b> عبده</span>
+      </button>
       <div class="head-actions">
-        <button id="searchToggle" class="icon-btn" aria-label="بحث" title="بحث">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        </button>
-        <button id="langBtn" class="icon-btn lang-pill">EN</button>
-        <button id="cartOpen" class="cart-btn">
+        <button id="langBtn" class="icon-btn lang-btn" type="button">EN</button>
+        <button id="cartOpen" class="cart-btn" type="button">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          <span>السلة</span>
+          <span id="cartBtnLabel">السلة</span>
           <b id="cartCount">0</b>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Premium Cinematic Hero -->
-  <section class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-orb orb-1"></div>
-    <div class="hero-orb orb-2"></div>
-    <div class="hero-content">
-      <div class="status-badge"><span class="pulse-dot"></span> متاح للطلب الآن • توصيل واستلام</div>
-      <h1>بابلو <span>&amp;</span> عبده</h1>
-      <p id="heroSubtitle">تجربة أكل عالمية تجمع بين السماش برجر الأصلي، الفطير الشرقي، الشاورما، والمشروبات المبتكرة</p>
-      <div class="hero-stats">
-        <div class="stat-pill">🍔 سماش برجر طازج</div>
-        <div class="stat-pill">🥧 فطير شرقي وحلو</div>
-        <div class="stat-pill">🌮 تاكو وبوريتو</div>
-        <div class="stat-pill">🥤 بار مشروبات متكامل</div>
+  <!-- VIEW 1: HOME (Circular Logo Hero + Featured + Interactive Category Cards) -->
+  <div id="homeView" class="view-section">
+    <section class="brand-hero">
+      <div class="hero-halo"></div>
+      <div class="circle-logo-shell">
+        <div class="circle-logo-ring"></div>
+        <div class="circle-logo-inner">
+          <img id="heroCircleLogo" src="Logo.jpg" alt="بابلو &amp; عبده" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="logo-fallback-initials" style="display:none">P&amp;A</div>
+        </div>
       </div>
-    </div>
-  </section>
+      <h1 id="heroTitle">بابلو <span>&amp;</span> عبده</h1>
+      <p id="heroSubtitle" class="hero-sub">اختار القسم اللي بتحبه واستكشف عالم من النكهات المميزة</p>
+      <div id="heroInfoPills" class="hero-info-pills"></div>
 
-  <!-- Sticky Search & Category Bar -->
-  <div class="sticky-controls">
-    <div class="controls-inner">
-      <div class="search-box" id="searchBox">
-        <svg class="search-ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="searchInput" type="search" placeholder="ابحث باسم الصنف أو المكونات (برجر، فطير، شاورما، موهيتو...)">
-        <button id="clearSearch" class="clear-btn hidden" aria-label="مسح البحث">×</button>
+      <!-- Global Quick Search on Home -->
+      <div class="search-shell">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="globalSearchInput" type="search" placeholder="ابحث عن أي صنف في المنيو...">
+        <button id="clearGlobalSearch" class="clear-x hidden" type="button">×</button>
       </div>
-      <nav id="categoryNav" class="category-nav" aria-label="أقسام المنيو"></nav>
-    </div>
+    </section>
+
+    <main class="container">
+      <!-- Live Search Results (shown only when typing in home search) -->
+      <section id="globalSearchSection" class="block-section hidden">
+        <div class="block-head">
+          <div>
+            <span class="kicker">SEARCH RESULTS</span>
+            <h2 id="searchResultsTitle">نتائج البحث</h2>
+          </div>
+          <span id="searchResultsCount" class="pill-count">0</span>
+        </div>
+        <div id="globalSearchGrid" class="products-grid"></div>
+      </section>
+
+      <!-- Featured & Offers Section -->
+      <section id="offersSection" class="block-section">
+        <div class="block-head">
+          <div>
+            <span class="kicker">SIGNATURE &amp; OFFERS</span>
+            <h2 id="offersHeading">العروض والوجبات المميزة ⭐</h2>
+          </div>
+        </div>
+        <div id="offersGrid" class="offers-carousel"></div>
+      </section>
+
+      <!-- Main Categories Hub (Click any category to open its dedicated view) -->
+      <section class="block-section">
+        <div class="block-head">
+          <div>
+            <span class="kicker">EXPLORE CATEGORIES</span>
+            <h2 id="categoriesHeading">أقسام المنيو</h2>
+          </div>
+          <span id="categoriesCountBadge" class="pill-count">14 قسم</span>
+        </div>
+        <div id="categoriesHubGrid" class="categories-hub-grid"></div>
+      </section>
+
+      <!-- Customer Reviews Section -->
+      <section class="block-section reviews-block">
+        <div class="block-head">
+          <div>
+            <span class="kicker">GUEST REVIEWS</span>
+            <h2 id="reviewsHeading">تقييمات وآراء العملاء</h2>
+          </div>
+          <button id="reviewOpen" class="outline-btn" type="button">+ أضف تقييمك</button>
+        </div>
+        <div id="reviewsList" class="reviews-grid"></div>
+      </section>
+    </main>
   </div>
 
-  <!-- Main Content -->
-  <main class="page">
+  <!-- VIEW 2: DEDICATED CATEGORY PAGE (Opens when clicking a Category Card) -->
+  <div id="categoryView" class="view-section hidden">
+    <div class="cat-view-header">
+      <div class="container cat-view-top">
+        <button id="backToCategories" class="back-btn" type="button">
+          <span class="back-arrow">→</span>
+          <span id="backBtnText">كل الأقسام</span>
+        </button>
+        <div class="cat-title-box">
+          <span class="kicker" id="catViewKicker">CATEGORY</span>
+          <h2 id="catViewTitle">القسم</h2>
+        </div>
+        <span id="catViewCount" class="pill-count">0 صنف</span>
+      </div>
 
-    <!-- Featured Picks Slider/Grid -->
-    <section id="offersSection" class="offers-section">
-      <div class="section-head">
-        <div>
-          <span class="kicker">CHEF'S SELECTION</span>
-          <h2>الأكثر طلبًا والمميز ⭐</h2>
+      <!-- Horizontal Quick Category Switcher -->
+      <div class="container">
+        <nav id="quickCatBar" class="quick-cat-bar"></nav>
+        <div class="search-shell compact-search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="catSearchInput" type="search" placeholder="ابحث داخل هذا القسم...">
         </div>
       </div>
-      <div id="offersGrid" class="offer-grid"></div>
-    </section>
+    </div>
 
-    <!-- Menu Catalog -->
-    <section class="catalog-section">
-      <div class="section-head">
-        <div>
-          <span class="kicker">EXPLORE MENU</span>
-          <h2 id="currentCategory">كل الأصناف</h2>
-        </div>
-        <span id="itemsCounter" class="items-counter"></span>
-      </div>
-      <div id="productsGrid" class="products-grid">
-        <div class="loading">جاري تجهيز المنيو...</div>
-      </div>
-    </section>
+    <main class="container cat-products-wrap">
+      <div id="categoryProductsGrid" class="products-grid"></div>
+    </main>
+  </div>
 
-    <!-- Customer Reviews -->
-    <section class="reviews-section">
-      <div class="section-head">
-        <div>
-          <span class="kicker">GUEST REVIEWS</span>
-          <h2>تجارب وآراء عملائنا</h2>
-        </div>
-        <button id="reviewOpen" class="outline-btn">+ أضف تقييمك</button>
-      </div>
-      <div id="reviewsList" class="reviews-list"></div>
-    </section>
-
-  </main>
-
-  <!-- Floating Mobile Bottom Cart Bar -->
+  <!-- Floating Bottom Cart Bar -->
   <div id="floatingCartBar" class="floating-cart hidden">
-    <button id="floatingCartBtn" class="floating-cart-inner">
-      <div class="fc-right">
+    <button id="floatingCartBtn" class="floating-cart-inner" type="button">
+      <div class="fc-side">
         <span class="fc-badge" id="fcCount">0</span>
-        <span>عرض سلة الطلبات</span>
+        <span id="fcLabel">عرض السلة وإتمام الطلب</span>
       </div>
-      <div class="fc-left">
+      <div class="fc-side">
         <b id="fcTotal">0 جنيه</b>
         <span>←</span>
       </div>
     </button>
   </div>
 
-  <!-- Footer -->
+  <!-- Footer with Locked Designer Attribution -->
   <footer class="footer">
     <div class="footer-inner">
-      <div class="footer-brand">بابلو <b>&amp;</b> عبده</div>
-      <p id="footerAddress" class="footer-meta"></p>
-      <p id="footerHours" class="footer-meta"></p>
-      <div class="footer-divider"></div>
-      <div class="designer">
-        <span>تصميم وتطوير</span>
-        <strong>Manar Adel</strong>
-        <a href="https://wa.me/201124349186?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85%D9%85%D9%83%D9%86%20%D8%A7%D8%B9%D8%B1%D9%81%20%D8%A7%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D9%86%D9%8A%D9%88%20%D8%A7%D9%84%D8%A7%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A" target="_blank" rel="noopener">01124349186</a>
+      <div class="footer-brand" id="footerBrandName">بابلو <b>&amp;</b> عبده</div>
+      <p id="footerAddress" class="footer-meta hidden"></p>
+      <p id="footerHours" class="footer-meta hidden"></p>
+      <div class="footer-line"></div>
+      <div class="designer-card">
+        <span class="designer-label">تصميم وبرمجة</span>
+        <strong class="designer-name">Manar Adel</strong>
+        <a class="designer-wa" href="https://wa.me/201124349186?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85%D9%85%D9%83%D9%86%20%D8%A7%D8%B9%D8%B1%D9%81%20%D8%A7%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D9%86%D9%8A%D9%88%20%D8%A7%D9%84%D8%A7%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A" target="_blank" rel="noopener">
+          <span>01124349186</span>
+        </a>
       </div>
     </div>
   </footer>
 
-  <!-- Cart Drawer / Modal -->
+  <!-- Cart Modal -->
   <div id="cartModal" class="modal">
-    <div class="modal-card drawer-card">
+    <div class="modal-card">
       <div class="modal-header">
-        <h2>سلة الطلبات</h2>
-        <button class="close" data-close="cartModal" aria-label="إغلاق">×</button>
+        <h2 id="cartModalTitle">سلة الطلبات</h2>
+        <button class="close" data-close="cartModal" type="button">×</button>
       </div>
-      <div id="cartItems" class="cart-scroll"></div>
+      <div id="cartItems"></div>
       <div class="cart-summary-box">
-        <div class="cart-total"><span>الإجمالي التقديري</span><b id="cartTotal">0 جنيه</b></div>
+        <div class="cart-total">
+          <span id="cartTotalLabel">الإجمالي</span>
+          <b id="cartTotal">0 جنيه</b>
+        </div>
       </div>
-      <div class="checkout-fields">
-        <div class="form-grid">
-          <label>الاسم بالكامل<input id="customerName" placeholder="اكتب اسمك"></label>
-          <label>رقم الموبايل<input id="customerPhone" inputmode="tel" placeholder="01xxxxxxxxx"></label>
-        </div>
-        <label>طريقة الاستلام
-          <select id="orderMode">
-            <option value="delivery">توصيل للمنزل (دليفري)</option>
-            <option value="pickup">استلام من الفرع</option>
-            <option value="dinein">داخل المطعم (صالة)</option>
-          </select>
-        </label>
-        <div id="deliveryFields">
-          <label>العنوان بالتفصيل<textarea id="customerAddress" rows="2" placeholder="المنطقة، اسم الشارع، رقم العمارة والشقة"></textarea></label>
-          <label>منطقة التوصيل<select id="deliveryZone"></select></label>
-        </div>
-        <div id="tableFields" class="hidden">
-          <label>رقم الطاولة<select id="tableNumber"></select></label>
-        </div>
-        <label>طريقة الدفع
-          <select id="paymentMethod">
-            <option>كاش عند الاستلام</option>
-            <option>كاش داخل المطعم</option>
-            <option>تحويل بنكي / محفظة إلكترونية</option>
-          </select>
-        </label>
-        <label>ملاحظات إضافية<textarea id="orderNotes" rows="2" placeholder="بدون بصل، صوص زيادة، إلخ..."></textarea></label>
-        <button id="sendOrder" class="primary-btn full whatsapp-btn">إرسال الطلب عبر واتساب</button>
-        <p class="hint">في حالة الدفع بالتحويل أو المحفظة، يرجى إرفاق صورة التحويل داخل محادثة واتساب.</p>
+      <div class="form-grid">
+        <label><span id="lblName">الاسم</span><input id="customerName" placeholder="اسم حضرتك"></label>
+        <label><span id="lblPhone">رقم الموبايل</span><input id="customerPhone" inputmode="tel" placeholder="01xxxxxxxxx"></label>
       </div>
+      <label><span id="lblMode">طريقة الاستلام</span>
+        <select id="orderMode">
+          <option value="delivery">توصيل (دليفري)</option>
+          <option value="pickup">استلام من المطعم</option>
+          <option value="dinein">داخل المطعم (طاولة)</option>
+        </select>
+      </label>
+      <div id="deliveryFields">
+        <label><span id="lblAddress">العنوان بالتفصيل</span><textarea id="customerAddress" rows="2" placeholder="المنطقة، الشارع، رقم العقار"></textarea></label>
+        <label><span id="lblZone">منطقة التوصيل</span><select id="deliveryZone"></select></label>
+      </div>
+      <div id="tableFields" class="hidden">
+        <label><span id="lblTable">رقم الطاولة</span><select id="tableNumber"></select></label>
+      </div>
+      <label><span id="lblPayment">طريقة الدفع</span>
+        <select id="paymentMethod">
+          <option value="كاش عند الاستلام">كاش عند الاستلام</option>
+          <option value="كاش داخل المطعم">كاش داخل المطعم</option>
+          <option value="تحويل بنكي / محفظة إلكترونية">تحويل بنكي / محفظة إلكترونية</option>
+        </select>
+      </label>
+      <label><span id="lblOrderNotes">ملاحظات على الطلب بالكامل</span><textarea id="orderNotes" rows="2" placeholder="أي ملاحظات إضافية..."></textarea></label>
+      <button id="sendOrder" class="primary-btn full" type="button">إرسال الطلب عبر واتساب</button>
+      <p id="transferHint" class="hint">في حالة التحويل البنكي أو المحفظة الإلكترونية، يرجى إرفاق صورة إيصال التحويل في محادثة واتساب بعد فتحها.</p>
     </div>
   </div>
 
-  <!-- Product Customization Modal -->
+  <!-- Product Details & Options Modal -->
   <div id="productModal" class="modal">
     <div class="modal-card product-modal-card">
-      <button class="close floating-close" data-close="productModal" aria-label="إغلاق">×</button>
+      <button class="close floating-close" data-close="productModal" type="button">×</button>
       <div id="productDetails"></div>
     </div>
   </div>
@@ -195,22 +226,22 @@
   <div id="reviewModal" class="modal">
     <div class="modal-card">
       <div class="modal-header">
-        <h2>شاركنا رأيك</h2>
-        <button class="close" data-close="reviewModal" aria-label="إغلاق">×</button>
+        <h2 id="reviewModalTitle">أضف تقييمك</h2>
+        <button class="close" data-close="reviewModal" type="button">×</button>
       </div>
-      <label>اسمك<input id="reviewName" placeholder="الاسم"></label>
-      <label>التقييم
+      <label><span id="lblRevName">اسمك</span><input id="reviewName" placeholder="الاسم"></label>
+      <label><span id="lblRevRating">التقييم</span>
         <select id="reviewRating">
-          <option value="5">★★★★★ ممتاز جدًا</option>
+          <option value="5">★★★★★ ممتاز</option>
           <option value="4">★★★★ جيد جدًا</option>
           <option value="3">★★★ جيد</option>
           <option value="2">★★ مقبول</option>
           <option value="1">★ يحتاج تحسين</option>
         </select>
       </label>
-      <label>تعليقك<textarea id="reviewText" rows="3" placeholder="احكيلنا عن تجربتك مع الأكل والخدمة..."></textarea></label>
-      <button id="submitReview" class="primary-btn full">إرسال التقييم</button>
-      <p class="hint">يُعرض التقييم بعد مراجعته من إدارة المطعم.</p>
+      <label><span id="lblRevText">رأيك وتجربتك</span><textarea id="reviewText" rows="3" placeholder="اكتب تعليقك هنا..."></textarea></label>
+      <button id="submitReview" class="primary-btn full" type="button">إرسال التقييم</button>
+      <p id="revHint" class="hint">سيظهر تقييمك في المنيو فور مراجعته.</p>
     </div>
   </div>
 
